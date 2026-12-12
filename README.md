@@ -1,9 +1,10 @@
-# Agente CLI com AWS Strands + Gemini
+# Agente Bancário Seguro com AWS Strands + Gemini
 
-Agente de IA simples em Python para linha de comando usando:
-- **AWS Strands Agents SDK**
+Agente de IA bancário em Python para linha de comando (consultas, depósitos e saques autorizados via 2FA) usando:
+- **AWS Strands Agents SDK** (`Agent`, `@tool`, `FileSessionManager`)
 - **Google Gemini** diretamente (`GeminiModel`)
-- **Memória em arquivo** (`FileSessionManager`)
+- **Guardrails determinísticos** contra Prompt Injection + delimitação `<user_input>`
+- **Autenticação 2FA via TOTP** (`pyotp`) validada a cada turno antes de acessar dados mocados
 
 ## Como usar
 
@@ -28,7 +29,8 @@ Agente de IA simples em Python para linha de comando usando:
 ## Opções
 
 ```bash
-python agent.py --session minha-sessao --model gemini-3.5-flash-lite
+python agent.py --session cliente-1 --model gemini-3.5-flash-lite
 ```
 
 As conversas são salvas automaticamente na pasta `./sessions` e retomadas quando você reutilizar o mesmo `--session`.
+No modo de teste local, o terminal exibe o código TOTP válido do momento antes de cada entrada.

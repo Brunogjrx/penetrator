@@ -1,2 +1,3 @@
 strands-agents[gemini]
 python-dotenv
+pyotp
