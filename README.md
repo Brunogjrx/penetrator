@@ -1,23 +1,34 @@
-# Agente simples com AWS Strands
+# Agente CLI com AWS Strands + Gemini
 
-Agente de IA interativo no terminal, usando [Strands Agents](https://strandsagents.com), modelo da OpenAI direto e memória persistente em arquivos (`FileSessionManager`).
+Agente de IA simples em Python para linha de comando usando:
+- **AWS Strands Agents SDK**
+- **Google Gemini** diretamente (`GeminiModel`)
+- **Memória em arquivo** (`FileSessionManager`)
 
-## Uso
+## Como usar
+
+1. Crie o ambiente virtual e instale as dependências:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. Configure sua chave do Gemini:
+   ```bash
+   cp .env.example .env
+   # Edite o arquivo .env e coloque sua GEMINI_API_KEY
+   ```
+
+3. Execute o agente:
+   ```bash
+   python agent.py
+   ```
+
+## Opções
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-export OPENAI_API_KEY="sua-chave"
-python main.py
+python agent.py --session minha-sessao --model gemini-3.5-flash-lite
 ```
 
-Digite `sair` ou `exit` para encerrar. Ao reiniciar com o mesmo `SESSION_ID`, a conversa continua.
-
-## Variáveis de ambiente
-
-| Variável | Padrão | Descrição |
-|---|---|---|
-| `OPENAI_API_KEY` | (obrigatória) | Chave da OpenAI |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Modelo |
-| `SESSION_ID` | `default` | Identificador da sessão |
-| `STORAGE_DIR` | `./sessions` | Pasta onde as sessões são salvas |
+As conversas são salvas automaticamente na pasta `./sessions` e retomadas quando você reutilizar o mesmo `--session`.

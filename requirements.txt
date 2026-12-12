@@ -1,1 +1,2 @@
-strands-agents[openai]
+strands-agents[gemini]
+python-dotenv
